@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Aplikasi Akuntansi Pribadi</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Aplikasi Akuntansi Pribadi</h1>
+      <p class="muted">Catat pemasukan & pengeluaran. Data tersimpan di browser (localStorage).</p>
+    </header>
+
+    <main>
+      <section class="form-card">
+        <form id="tx-form">
+          <div class="form-row">
+            <label>Tipe
+              <select id="type">
+                <option value="expense">Pengeluaran</option>
+                <option value="income">Pemasukan</option>
+              </select>
+            </label>
+
+            <label>Jumlah (IDR)
+              <input id="amount" type="number" step="1" min="0" required />
+            </label>
+
+            <label>Kategori
+              <input id="category" type="text" placeholder="Makanan, Gaji, Transport" required />
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label>Tanggal
+              <input id="date" type="date" required />
+            </label>
+
+            <label>Catatan
+              <input id="note" type="text" placeholder="Opsional" />
+            </label>
+
+            <div class="form-actions">
+              <button id="save-btn" type="submit">Tambah Transaksi</button>
+              <button id="reset-btn" type="button">Reset</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="summary">
+          <div>Saldo: <div id="balance" class="money">Rp 0</div></div>
+          <div>Transaksi: <span id="tx-count">0</span></div>
+        </div>
+      </section>
+
+      <section class="tools-grid">
+        <div class="card">
+          <h3>Filter & Tools</h3>
+          <input id="search" placeholder="Cari kategori / catatan" />
+
+          <div class="small-row">
+            <select id="filter-month">
+              <option value="">Semua Bulan</option>
+            </select>
+            <select id="filter-year">
+              <option value="">Semua Tahun</option>
+            </select>
+          </div>
+
+          <div class="small-row">
+            <button id="export-json">Ekspor JSON</button>
+            <button id="export-csv">Ekspor CSV</button>
+          </div>
+
+          <label class="file-label">Impor JSON
+            <input id="import-json" type="file" accept="application/json" />
+          </label>
+
+          <p class="muted small">* Data disimpan di browser. Ekspor untuk backup.</p>
+        </div>
+
+        <div class="card">
+          <h3>Ringkasan Bulanan</h3>
+          <canvas id="barChart" height="160"></canvas>
+        </div>
+
+        <div class="card">
+          <h3>Distribusi Kategori</h3>
+          <canvas id="pieChart" height="160"></canvas>
+        </div>
+      </section>
+
+      <section class="list-card">
+        <h3>Daftar Transaksi (<span id="visible-count">0</span>)</h3>
+        <div id="tx-list" class="tx-list"></div>
+      </section>
+    </main>
+
+    <footer>
+      <small>Aplikasi sederhana — data tersimpan lokal. Untuk sinkronisasi, hubungkan ke backend.</small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
